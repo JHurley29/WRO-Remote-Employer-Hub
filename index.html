@@ -148,8 +148,9 @@ textarea.io{width:100%;min-height:200px;font:12px/1.4 ui-monospace,Menlo,monospa
 <script>
 (function(){
 "use strict";
-var STATUS_ORDER=["HOT JOBS","NEW THIS WEEK","REMOTE PARTNERS","PROPOSED REMOTE PARTNERS","1099 | GIG & SIDE WORK","NOT HIRING","ARCHIVED"];
-var COLLAPSED_DEFAULT={"NOT HIRING":true,"ARCHIVED":true};
+var STATUS_ORDER=["HOT JOBS","NEW THIS WEEK","REMOTE PARTNERS","PROPOSED REMOTE PARTNERS","1099 | GIG & SIDE WORK"];
+var HIDDEN_STATUSES={"NOT HIRING":1,"ARCHIVED":1};
+var COLLAPSED_DEFAULT={};
 var data=[],idx=null;
 var st={view:"board",q:"",tag:"",tier:"",ind:"",fel:"",drug:"",co:"",status:"",collapsed:Object.assign({},COLLAPSED_DEFAULT),sort:{k:"name",d:1}};
 
@@ -293,7 +294,7 @@ function load(){
       if(!ids.length){resolve();return;}
       for(var i=0;i<active;i++)worker();
     }).then(function(){
-      data=out;
+      data=out.filter(function(e){return !HIDDEN_STATUSES[String(e.status||"").toUpperCase()];});
       renderFilters();render();
       if(failed)$("count").insertAdjacentHTML("afterend",'<div class="warn-box">'+failed+" employer record(s) could not be loaded. Try Refresh.</div>");
     });
